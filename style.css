@@ -1,0 +1,181 @@
+/* variables */
+:root{
+    --kaguya-pink: #f3c6c6;
+    --kaguya-rose: #e8b4b8;
+    --kaguya-green: #b7c7a3;
+    --kaguya-paper: #faf7f2;
+    --kaguya-ink: #4a4a4a;
+}
+
+
+/* reset  */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* estilos del Body  */
+body{
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(
+        135deg,
+        #faf7f2 0%,
+        #f3c6c6 100%
+    );
+    color: var(--kaguya-ink);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+}
+
+
+/* estilos contenedor principal */
+.container{
+    width: 90%;
+    max-width: 900px;
+    padding: 40px 20px;
+}
+
+/* estilos del Header  */
+header{
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* estilo sección controles */
+.controls{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+/* estilos botones */
+.btn{
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+    background: var(--kaguya-pink);
+    color: var(--kaguya-ink);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover{
+    background: var(--kaguya-rose);
+    transform: translateY(-2px);
+}
+
+
+.btn-secondary{
+    background: var(--kaguya-green);
+    color: var(--kaguya-ink);
+}
+
+/* estilo badge */
+.badge{
+    text-align: center;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    color: #636e72;
+}
+
+/* estilo de resultados */
+.results-container{
+    background: rgba(250, 247, 242, 0.85);
+    border-radius: 18px;
+    padding: 20px;
+    min-height: 200px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* ===============================
+   MEJORA VISUAL: IMÁGENES GHIBLI
+   =============================== */
+
+.film-item{
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding: 14px 0;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px);}
+
+    to{ opacity: 1; transform: translateY(0);}
+}
+
+.film-item:hover{
+    transform: scale(1.02);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.film-img{
+    width: 80px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    background: var(--kaguya-paper);
+}
+
+.film-text{
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+
+/* =========================
+   TOOLTIP CSS
+========================= */
+
+.tooltip {
+    position: relative;
+}
+
+/* cajita del tooltip */
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 130%;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    background: rgba(45, 52, 54, 0.9);
+    color: white;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* flechita */
+.tooltip::before {
+    content: "";
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border-width: 6px;
+    border-style: solid;
+    border-color: rgba(45, 52, 54, 0.9) transparent transparent transparent;
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* aparece al pasar el mouse */
+.tooltip:hover::after,
+.tooltip:hover::before {
+    opacity: 1;
+}
